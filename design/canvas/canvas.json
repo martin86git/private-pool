@@ -66,6 +66,14 @@
       "w": 1712,
       "h": 1100,
       "title": "Private Pool logo — options"
+    },
+    "Website-Home.dc.html": {
+      "x": 0,
+      "y": 6800,
+      "w": 1440,
+      "h": 3900,
+      "title": "Website — home",
+      "expand": "fill"
     }
   },
   "order": [
@@ -76,7 +84,8 @@
     "Admin-CreatePool.dc.html",
     "Admin-PoolDetail.dc.html",
     "Emails.dc.html",
-    "Logo-Options.dc.html"
+    "Logo-Options.dc.html",
+    "Website-Home.dc.html"
   ],
   "notes": {
     "t-store": {
@@ -106,6 +115,13 @@
       "text": "Private Pool brand — logo directions",
       "kind": "title1",
       "maxW": 1712
+    },
+    "t-web": {
+      "x": 0,
+      "y": 6540,
+      "text": "Website — privatepool (for brands)",
+      "kind": "title1",
+      "maxW": 1440
     }
   },
   "designSystems": []
