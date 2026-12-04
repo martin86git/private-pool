@@ -15,7 +15,7 @@ body{margin:0}
 a{color:#1C1B19}a:hover{color:#5F5B54}
 </style>
 </helmet>
-<div style="width: 1280px; height: 900px; box-sizing: border-box; background: #FFFFFF; color: #1C1B19; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; display: flex; flex-direction: column">
+<div style="width: 1280px; height: 1100px; box-sizing: border-box; background: #FFFFFF; color: #1C1B19; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; display: flex; flex-direction: column">
   <header style="height: 72px; box-sizing: border-box; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ECE9E3">
     <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Shop · Archive · About</span>
     <span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.32em">[STORE LOGO]</span>
@@ -92,12 +92,16 @@ a{color:#1C1B19}a:hover{color:#5F5B54}
         <sc-if value="{{notAgreed}}" hint-placeholder-val="{{ true }}">
           <button disabled="" style="height: 52px; border: 1px solid #DCD8D1; background: #FFFFFF; color: #6E6A63; font-family: inherit; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Join the pool — pay $480 today</button>
         </sc-if>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 4px; font-size: 11px; letter-spacing: 0.04em; color: #6E6A63">
+          <svg width="12" height="12" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#6E6A63" stroke-width="3"></circle><path d="M4.92 30 A20 20 0 0 0 43.08 30 Z" fill="#6E6A63"></path></svg>
+          Powered by Private Pool
+        </div>
       </section>
     </div>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8A5A3C","options":["#8A5A3C","#56653F","#2E3A55","#1C1B19"],"section":"Brand"},"joined":{"editor":"int","default":6,"min":0,"max":20,"section":"Pool"},"failure":{"editor":"enum","options":["cancel","full"],"default":"cancel","section":"Pool"},"returns":{"editor":"enum","options":["final","exchange"],"default":"final","section":"Pool"},"$preview":{"width":1280,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8A5A3C","options":["#8A5A3C","#56653F","#2E3A55","#1C1B19"],"section":"Brand"},"joined":{"editor":"int","default":6,"min":0,"max":20,"section":"Pool"},"failure":{"editor":"enum","options":["cancel","full"],"default":"cancel","section":"Pool"},"returns":{"editor":"enum","options":["final","exchange"],"default":"final","section":"Pool"},"$preview":{"width":1280,"height":1100}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);

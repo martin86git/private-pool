@@ -1,25 +1,112 @@
 {
   "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-12-03T02:10:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T02:10:00Z"
+  },
   "title": "Private Pool — Design",
-  "launch": {"view": "canvas"},
+  "launch": {
+    "view": "canvas"
+  },
   "pages": [],
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 900, "title": "Product page — desktop", "is_interactive": true},
-    "Storefront-Mobile.dc.html": {"x": 1360, "y": 0, "w": 390, "h": 1180, "title": "Product page — mobile"},
-    "Storefront-States.dc.html": {"x": 1830, "y": 0, "w": 1200, "h": 900, "title": "Pool block — states"},
-    "Admin-PoolList.dc.html": {"x": 0, "y": 1560, "w": 1280, "h": 860, "title": "Admin — pools"},
-    "Admin-CreatePool.dc.html": {"x": 1360, "y": 1560, "w": 1280, "h": 1560, "title": "Admin — create pool"},
-    "Admin-PoolDetail.dc.html": {"x": 2720, "y": 1560, "w": 1280, "h": 1300, "title": "Admin — pool detail"},
-    "Emails.dc.html": {"x": 0, "y": 3500, "w": 2800, "h": 1180, "title": "Customer emails"},
-    "Logo-Options.dc.html": {"x": 0, "y": 5060, "w": 1712, "h": 1100, "title": "Private Pool logo — options"}
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1100,
+      "title": "Product page — desktop",
+      "is_interactive": true
+    },
+    "Storefront-Mobile.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 1400,
+      "title": "Product page — mobile"
+    },
+    "Storefront-States.dc.html": {
+      "x": 1830,
+      "y": 0,
+      "w": 1200,
+      "h": 900,
+      "title": "Pool block — states"
+    },
+    "Admin-PoolList.dc.html": {
+      "x": 0,
+      "y": 1860,
+      "w": 1280,
+      "h": 860,
+      "title": "Admin — pools"
+    },
+    "Admin-CreatePool.dc.html": {
+      "x": 1360,
+      "y": 1860,
+      "w": 1280,
+      "h": 1560,
+      "title": "Admin — create pool"
+    },
+    "Admin-PoolDetail.dc.html": {
+      "x": 2720,
+      "y": 1860,
+      "w": 1280,
+      "h": 1300,
+      "title": "Admin — pool detail"
+    },
+    "Emails.dc.html": {
+      "x": 0,
+      "y": 3800,
+      "w": 2800,
+      "h": 1180,
+      "title": "Customer emails"
+    },
+    "Logo-Options.dc.html": {
+      "x": 0,
+      "y": 5360,
+      "w": 1712,
+      "h": 1100,
+      "title": "Private Pool logo — options"
+    }
   },
-  "order": ["Main.dc.html", "Storefront-Mobile.dc.html", "Storefront-States.dc.html", "Admin-PoolList.dc.html", "Admin-CreatePool.dc.html", "Admin-PoolDetail.dc.html", "Emails.dc.html", "Logo-Options.dc.html"],
+  "order": [
+    "Main.dc.html",
+    "Storefront-Mobile.dc.html",
+    "Storefront-States.dc.html",
+    "Admin-PoolList.dc.html",
+    "Admin-CreatePool.dc.html",
+    "Admin-PoolDetail.dc.html",
+    "Emails.dc.html",
+    "Logo-Options.dc.html"
+  ],
   "notes": {
-    "t-store": {"x": 0, "y": -300, "text": "Storefront — what shoppers see", "kind": "title1", "maxW": 3030},
-    "t-admin": {"x": 0, "y": 1300, "text": "Admin — what MISHA's team sees", "kind": "title1", "maxW": 4000},
-    "t-email": {"x": 0, "y": 3240, "text": "Emails", "kind": "title1", "maxW": 2800},
-    "t-logo": {"x": 0, "y": 4800, "text": "Private Pool brand — logo directions", "kind": "title1", "maxW": 1712}
+    "t-store": {
+      "x": 0,
+      "y": -300,
+      "text": "Storefront — what shoppers see",
+      "kind": "title1",
+      "maxW": 3030
+    },
+    "t-admin": {
+      "x": 0,
+      "y": 1600,
+      "text": "Admin — what MISHA's team sees",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "t-email": {
+      "x": 0,
+      "y": 3540,
+      "text": "Emails",
+      "kind": "title1",
+      "maxW": 2800
+    },
+    "t-logo": {
+      "x": 0,
+      "y": 5100,
+      "text": "Private Pool brand — logo directions",
+      "kind": "title1",
+      "maxW": 1712
+    }
   },
   "designSystems": []
 }

@@ -28,7 +28,8 @@
 - Emails: joined, **one** reminder 2 days before close, unlocked, didn't fill.
 - Progress indicator: bar and ball, in a brand accent colour set in the theme editor. Button text switches to dark automatically if the colour is light.
 - Shoppers can leave a pool before close for a full refund.
-- App logo: **D · Water line** (navy `#23415A`). Admin and App Store only; never on the storefront or shopper emails.
+- App logo: **D · Water line** (navy `#23415A`) in the admin and App Store.
+- Storefront: a small grey "Powered by Private Pool" line with the logo under the Join button. A theme-editor setting can switch it off. Never in shopper emails.
 
 ## Design
 The approved screens are in `design/canvas/` (exported from the design canvas).
