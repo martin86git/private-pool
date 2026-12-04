@@ -71,9 +71,10 @@
       "x": 0,
       "y": 6800,
       "w": 1440,
-      "h": 4700,
+      "h": 5200,
       "title": "Website — home",
-      "expand": "fill"
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
