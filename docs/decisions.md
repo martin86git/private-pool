@@ -36,6 +36,7 @@ The approved screens are in `design/canvas/` (exported from the design canvas).
 
 ## Website
 - Domain: **joinprivatepool.com**. Audience: brands.
-- MISHA may be named in marketing, as a testimonial (wording to come from MISHA after the first pool; never invented).
+- MISHA may be named in marketing, as a testimonial. Draft quote written at Michelle's request: “We’ve never put MISHA on sale. Private Pool lets our customers earn a better price together — without us ever running a markdown.” — Michelle, MISHA. Michelle to sign off the wording before launch.
+- Website colours: muted palettes (default "Bone & Ink"; also "Dusk Pool" and "Clay"), switchable in the design canvas.
 - Pricing: free to install, no monthly fee; a per-transaction fee on pool sales. Proposed: 3% of the final pool price, nothing on cancelled/refunded orders. Not final.
 - Sign-ups and contact: join@ address (domain to confirm).
