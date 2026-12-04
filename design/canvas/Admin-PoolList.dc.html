@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool admin — pools</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BD3}a:hover{color:#004299}
+</style>
+</helmet>
+<div style="width: 1280px; height: 860px; box-sizing: border-box; background: #F1F1F1; color: #303030; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; display: flex">
+  <nav aria-label="Shopify admin" style="width: 220px; flex-shrink: 0; box-sizing: border-box; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; background: #EBEBEB">
+    <span style="padding: 6px 10px; color: #616161">Home</span>
+    <span style="padding: 6px 10px; color: #616161">Orders</span>
+    <span style="padding: 6px 10px; color: #616161">Products</span>
+    <span style="padding: 6px 10px; color: #616161">Customers</span>
+    <span style="padding: 6px 10px; color: #616161">Analytics</span>
+    <span style="padding: 14px 10px 6px 10px; font-size: 12px; font-weight: 600; color: #616161">Apps</span>
+    <span style="padding: 6px 10px; background: #FFFFFF; border-radius: 8px; font-weight: 600">Private Pool</span>
+  </nav>
+  <main style="flex: 1; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 650">Pools</h1>
+      <a href="Admin-CreatePool.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 8px; background: #303030; color: #FFFFFF; font-weight: 500; text-decoration: none">Create pool</a>
+    </div>
+
+    <div role="status" style="background: #FFF8DB; border: 1px solid #F0D875; border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#4F4700" stroke-width="1.5"></circle><path d="M10 6v5M10 13.5v.5" stroke="#4F4700" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      <span style="flex: 1"><strong style="font-weight: 600">1 refund needs attention in Pool #2.</strong> The card issuer declined it. We’ve retried 3 times — review and refund manually or try again.</span>
+      <a href="Admin-PoolDetail.dc.html">Review</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="color: #616161">Live pools</span><span style="font-size: 20px; font-weight: 650">2</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="color: #616161">Joiners in live pools</span><span style="font-size: 20px; font-weight: 650">20</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="color: #616161">Pool revenue (after refunds)</span><span style="font-size: 20px; font-weight: 650">$12,240</span>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); overflow: hidden">
+      <div style="display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid #EBEBEB">
+        <span style="padding: 6px 12px; border-radius: 8px; background: #EBEBEB; font-weight: 600">All</span>
+        <span style="padding: 6px 12px; color: #616161">Live</span>
+        <span style="padding: 6px 12px; color: #616161">Unlocked</span>
+        <span style="padding: 6px 12px; color: #616161">Failed</span>
+        <span style="padding: 6px 12px; color: #616161">Closed</span>
+      </div>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead>
+          <tr style="background: #F7F7F7; color: #616161; text-align: left">
+            <th style="padding: 10px 16px; font-weight: 500">Pool</th>
+            <th style="padding: 10px 16px; font-weight: 500">Status</th>
+            <th style="padding: 10px 16px; font-weight: 500; width: 220px">Progress</th>
+            <th style="padding: 10px 16px; font-weight: 500">Discount</th>
+            <th style="padding: 10px 16px; font-weight: 500">Window</th>
+            <th style="padding: 10px 16px; font-weight: 500; text-align: right">Revenue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+            <tr style="border-top: 1px solid #EBEBEB">
+              <td style="padding: 14px 16px"><a href="Admin-PoolDetail.dc.html" style="font-weight: 600; color: #303030">{{r.name}}</a><div style="color: #616161; margin-top: 2px">{{r.products}}</div></td>
+              <td style="padding: 14px 16px">
+                <sc-if value="{{r.isLive}}" hint-placeholder-val="{{ true }}"><span style="padding: 2px 8px; border-radius: 8px; background: #E0F0FF; color: #00527C; font-weight: 500">Live</span></sc-if>
+                <sc-if value="{{r.isUnlocked}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 8px; background: #CDFEE1; color: #0C5132; font-weight: 500">Unlocked</span></sc-if>
+                <sc-if value="{{r.isClosed}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 8px; background: #E3E3E3; color: #4A4A4A; font-weight: 500">Closed</span></sc-if>
+                <sc-if value="{{r.isFailed}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 8px; background: #FFE4C6; color: #5E2B00; font-weight: 500">Failed</span></sc-if>
+                <sc-if value="{{r.isScheduled}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 8px; background: #F1F1F1; color: #4A4A4A; font-weight: 500; box-shadow: inset 0 0 0 1px #D4D4D4">Scheduled</span></sc-if>
+              </td>
+              <td style="padding: 14px 16px">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span>{{r.count}}</span>
+                  <div style="height: 6px; border-radius: 3px; background: #E3E3E3; overflow: hidden"><div style="height: 6px; border-radius: 3px; background: #303030; width: {{r.pct}}"></div></div>
+                </div>
+              </td>
+              <td style="padding: 14px 16px">{{r.discount}}</td>
+              <td style="padding: 14px 16px; color: #616161">{{r.window}}</td>
+              <td style="padding: 14px 16px; text-align: right">{{r.revenue}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { name: 'Pool #4', products: '[Archive style A] · 4 sizes', status: 'live', count: '6 of 10', pct: '60%', discount: '25% · 30% at 20', window: '3 Dec – 17 Dec · 8 days left', revenue: '$2,880' },
+      { name: 'Pool #3', products: '[Archive style B] · 3 sizes', status: 'unlocked', count: '14 · next tier at 20', pct: '70%', discount: '25% · 30% at 20', window: '1 Dec – 15 Dec · 6 days left', revenue: '$5,040' },
+      { name: 'Pool #2', products: '[Archive style C]', status: 'closed', count: '12 · closed at 25%', pct: '100%', discount: '25% · 30% at 20', window: '10 Nov – 24 Nov', revenue: '$4,320' },
+      { name: 'Pool #1', products: '[Archive style D]', status: 'failed', count: '7 of 10 · cancelled', pct: '70%', discount: '25%', window: '20 Oct – 3 Nov', revenue: '—' },
+      { name: 'Pool #5', products: '[Archive style E]', status: 'scheduled', count: 'Starts 20 Dec', pct: '0%', discount: '20% · 25% at 15', window: '20 Dec – 10 Jan', revenue: '—' }
+    ];
+    return { rows: rows.map((r) => ({ ...r, isLive: r.status === 'live', isUnlocked: r.status === 'unlocked', isClosed: r.status === 'closed', isFailed: r.status === 'failed', isScheduled: r.status === 'scheduled' })) };
+  }
+}
+</script>
+</body>
+</html>

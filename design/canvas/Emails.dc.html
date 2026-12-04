@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool emails</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1B19}a:hover{color:#5F5B54}
+</style>
+</helmet>
+<div style="width: 2800px; height: 1180px; box-sizing: border-box; background: #F6F4F0; color: #1C1B19; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; padding: 64px 80px; display: flex; gap: 80px; align-items: flex-start">
+  <sc-for list="{{emails}}" as="e" hint-placeholder-count="4">
+    <div style="width: 600px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-size: 12px; color: #5F5B54; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #1C1B19">{{e.label}}</span>
+        <span>Subject: {{e.subject}}</span>
+      </div>
+      <article style="background: #FFFFFF; padding: 48px; display: flex; flex-direction: column; gap: 24px">
+        <span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: 0.3em; text-align: center">[STORE LOGO]</span>
+        <div style="height: 1px; background: #DCD8D1"></div>
+        <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Private Pool #4</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 32px; line-height: 1.2">{{e.headline}}</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">{{e.body}}</p>
+        <div style="display: flex; gap: 16px; align-items: center; border-top: 1px solid #ECE9E3; border-bottom: 1px solid #ECE9E3; padding: 16px 0">
+          <div style="width: 64px; height: 80px; background: #ECE9E3"></div>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+            <span>[Archive style A] · Size S</span>
+            <span style="color: #5F5B54">Order #1047</span>
+          </div>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: 180px 1fr; row-gap: 10px; font-size: 14px; line-height: 1.5">
+          <sc-for list="{{e.rows}}" as="r" hint-placeholder-count="4">
+            <dt style="color: #5F5B54">{{r.k}}</dt>
+            <dd style="margin: 0">{{r.v}}</dd>
+          </sc-for>
+        </dl>
+        <a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 28px; border: 1px solid #1C1B19; text-decoration: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">{{e.cta}}</a>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5F5B54">{{e.footer}}</p>
+      </article>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2800,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const emails = [
+      {
+        label: '1 · Joined',
+        subject: 'You’re in the pool',
+        headline: 'You’re in the pool',
+        body: 'Thank you for joining. Your piece is reserved and we’ll write again when the pool closes on 17 December.',
+        rows: [
+          { k: 'Paid today', v: '$480' },
+          { k: 'If 10 join', v: 'We refund $120. You pay $360.' },
+          { k: 'If 20 join', v: 'We refund $144. You pay $336.' },
+          { k: 'If it doesn’t fill', v: 'Your order is cancelled and refunded in full.' },
+          { k: 'Shipping', v: 'Ships when the pool closes.' },
+          { k: 'Returns', v: 'Final sale.' }
+        ],
+        cta: 'View the pool',
+        footer: 'Changed your mind? You can leave the pool any time before it closes for a full refund.'
+      },
+      {
+        label: '2 · Reminder, 2 days before close',
+        subject: 'Two days left — 2 more needed',
+        headline: '8 of 10 have joined',
+        body: 'The pool closes on 17 December. If 2 more people join by then, everyone pays $360 — you included. Know someone who’d love this piece? Pass it on.',
+        rows: [
+          { k: 'You paid', v: '$480' },
+          { k: 'If 10 join', v: 'We refund $120. You pay $360.' },
+          { k: 'If it doesn’t fill', v: 'Your order is cancelled and refunded in full.' }
+        ],
+        cta: 'Share the pool',
+        footer: 'This is the only reminder we’ll send. You can still leave the pool before it closes for a full refund.'
+      },
+      {
+        label: '3 · Unlocked',
+        subject: 'The pool filled — your price is $360',
+        headline: 'The pool filled',
+        body: '14 people joined, so everyone in the pool pays $360. We’ve refunded the difference to your card — it usually arrives in 5 to 10 days.',
+        rows: [
+          { k: 'You paid', v: '$480' },
+          { k: 'Refunded', v: '$120' },
+          { k: 'Your price', v: '$360 · 25% off' },
+          { k: 'Shipping', v: 'Your order ships in the next few days.' }
+        ],
+        cta: 'View your order',
+        footer: 'Final sale. Thank you for being part of the pool.'
+      },
+      {
+        label: '4 · Didn’t fill',
+        subject: 'The pool closed without filling',
+        headline: 'The pool didn’t fill this time',
+        body: '7 of the 10 people needed joined. As agreed, we’ve cancelled your order and refunded $480 in full. It usually arrives in 5 to 10 days.',
+        rows: [
+          { k: 'You paid', v: '$480' },
+          { k: 'Refunded', v: '$480 · in full' },
+          { k: 'Your order', v: 'Cancelled. Nothing more to do.' }
+        ],
+        cta: 'Shop the piece',
+        footer: 'We’ll let you know when the next pool opens.'
+      }
+    ];
+    return { emails };
+  }
+}
+</script>
+</body>
+</html>

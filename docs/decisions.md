@@ -1,0 +1,34 @@
+# Private Pool — decisions so far
+
+## Payment approach (approved)
+
+**Option B: charge full price at checkout, refund the difference when the pool unlocks.**
+
+- The shopper checks out normally at full price. A real, paid Shopify order is created, so stock is committed and can't be oversold.
+- The pool ID travels as a hidden line-item property (`_private_pool_id`). A webhook validates it against a live pool and tags the order `private-pool` and `pool-<id>`.
+- At close:
+  - **Unlocked:** refund each order down to the highest tier reached. Preferred method: order edit to add a line-item discount, then refund the balance (shows as a discount in reports). Fallback: plain partial refund. To be verified on the dev store.
+  - **Failed, "charge full price":** no money moves.
+  - **Failed, "cancel and release":** cancel the order, refund in full, restock.
+- Every refund uses Shopify's required idempotency key (`refundCreate` with `@idempotent`, API 2026-04+) and is also logged in our database against the order.
+- Pool orders ship only after the pool closes, so "cancel and release" is always possible.
+
+### Why not deferred payment (Option A)
+- Shopify's selling-plan / payment-mandate APIs need protected-scope approval, and their terms list **crowdfunding** as an unsupported use. A pool that unlocks at a threshold is close enough to risk refusal.
+- Order edits can't discount pre-order lines, and charging less than the balance needs the `amount` field, which is Shopify Plus only. MISHA is not on Plus.
+- Charging full price after a failed pool would count as overbilling.
+
+### Store facts
+- MISHA: not Shopify Plus; uses Shopify Payments.
+- Card fees on the refunded part are accepted.
+
+## Product decisions
+- Shopper-facing name: **Private Pool** (renameable per brand in the theme block settings).
+- Joined count: shown **from halfway** (setting per pool: from halfway / always / never). The bar always shows.
+- Emails: joined, **one** reminder 2 days before close, unlocked, didn't fill.
+- Progress indicator: bar and ball, in a brand accent colour set in the theme editor. Button text switches to dark automatically if the colour is light.
+- Shoppers can leave a pool before close for a full refund.
+- App logo: **D · Water line** (navy `#23415A`). Admin and App Store only; never on the storefront or shopper emails.
+
+## Design
+The approved screens are in `design/canvas/` (exported from the design canvas).

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool admin — create pool</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BD3}a:hover{color:#004299}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1560px; box-sizing: border-box; background: #F1F1F1; color: #303030; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; display: flex; flex-direction: column">
+  <div style="height: 56px; flex-shrink: 0; background: #1A1A1A; color: #E3E3E3; display: flex; align-items: center; justify-content: space-between; padding: 0 24px">
+    <span style="font-weight: 600">Unsaved pool</span>
+    <div style="display: flex; gap: 8px">
+      <a href="Admin-PoolList.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 8px; background: #404040; color: #FFFFFF; text-decoration: none">Discard</a>
+      <a href="Admin-PoolDetail.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 8px; background: #FFFFFF; color: #303030; font-weight: 500; text-decoration: none">Save and schedule</a>
+    </div>
+  </div>
+  <main style="flex: 1; box-sizing: border-box; padding: 24px 64px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Admin-PoolList.dc.html" aria-label="Back to pools" style="display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; color: #303030"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="#303030" stroke-width="1.6"></path></svg></a>
+      <h1 style="margin: 0; font-size: 20px; font-weight: 650">Create pool</h1>
+    </div>
+    <div style="display: flex; gap: 20px; align-items: flex-start">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Products</h2>
+          <div style="display: flex; gap: 8px">
+            <input aria-label="Search products" placeholder="Search products" style="flex: 1; height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px">
+            <button style="height: 32px; padding: 0 14px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Browse</button>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center; border: 1px solid #EBEBEB; border-radius: 8px; padding: 10px">
+            <div style="width: 40px; height: 40px; border-radius: 6px; background: #ECE9E3"></div>
+            <div style="flex: 1"><div style="font-weight: 600">[Archive style A]</div><div style="color: #616161">$480 · 4 of 5 sizes selected · 18 in stock</div></div>
+            <a href="#">Edit sizes</a>
+          </div>
+          <p style="margin: 0; color: #616161">Pool stock is reserved the moment a shopper pays. When it’s gone, the pool shows as sold out.</p>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Goal and discount</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <label style="display: flex; flex-direction: column; gap: 4px">Joiners needed<input value="10" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px">Discount when unlocked<input value="25%" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+          </div>
+          <div style="border-top: 1px solid #EBEBEB; padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600">Extra tiers <span style="font-weight: 400; color: #616161">(optional)</span></span>
+            <div style="display: flex; gap: 12px; align-items: flex-end">
+              <label style="flex: 1; display: flex; flex-direction: column; gap: 4px">At<input value="20 joiners" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+              <label style="flex: 1; display: flex; flex-direction: column; gap: 4px">Everyone gets<input value="30%" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+              <button aria-label="Remove tier" style="width: 32px; height: 32px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="#303030" stroke-width="1.5"></path></svg></button>
+            </div>
+            <a href="#" style="align-self: flex-start">+ Add tier</a>
+          </div>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Timing</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <label style="display: flex; flex-direction: column; gap: 4px">Opens<input value="3 Dec 2026, 9:00am" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px">Closes<input value="17 Dec 2026, 11:59pm" style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 13px"></label>
+          </div>
+          <p style="margin: 0; color: #616161">14 days. Pools can run for up to 30 days.</p>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">If the pool doesn’t fill</h2>
+          <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+            <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden">If the pool doesn’t fill</legend>
+            <label style="display: flex; gap: 10px; align-items: flex-start"><input type="radio" name="fail" checked="" style="margin: 2px 0 0 0; accent-color: #303030"><span><strong style="font-weight: 600">Cancel and refund in full</strong><br><span style="color: #616161">Orders are cancelled, money goes back to the card, stock is released.</span></span></label>
+            <label style="display: flex; gap: 10px; align-items: flex-start"><input type="radio" name="fail" style="margin: 2px 0 0 0; accent-color: #303030"><span><strong style="font-weight: 600">Keep orders at full price</strong><br><span style="color: #616161">Shoppers have already paid $480, so nothing more is charged. Their piece ships.</span></span></label>
+          </fieldset>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Returns for pool orders</h2>
+          <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+            <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden">Returns for pool orders</legend>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="returns" checked="" style="margin: 0; accent-color: #303030">Final sale</label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="returns" style="margin: 0; accent-color: #303030">Exchange only</label>
+          </fieldset>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Shopper experience</h2>
+          <label style="display: flex; flex-direction: column; gap: 4px; max-width: 360px">Show how many have joined
+            <select style="height: 32px; border: 1px solid #8A8A8A; border-radius: 8px; padding: 0 8px; font-family: inherit; font-size: 13px; background: #FFFFFF">
+              <option selected="">From halfway (5 of 10)</option>
+              <option>Always</option>
+              <option>Never — bar only</option>
+            </select>
+          </label>
+          <p style="margin: 0; color: #616161">Before halfway, the bar shows without a number, so an early “1 of 10” never puts anyone off.</p>
+          <label style="display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid #EBEBEB; padding-top: 12px"><input type="checkbox" checked="" style="margin: 2px 0 0 0; accent-color: #303030"><span><strong style="font-weight: 600">Send one reminder 2 days before close</strong><br><span style="color: #616161">Tells joiners how close the pool is and invites them to share it. Only one, never more.</span></span></label>
+        </section>
+      </div>
+
+      <aside style="width: 360px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Summary</h2>
+          <div style="display: flex; justify-content: space-between"><span style="color: #616161">Full price</span><span>$480</span></div>
+          <div style="display: flex; justify-content: space-between"><span style="color: #616161">At 10 joiners (25%)</span><span>$360 · refund $120 each</span></div>
+          <div style="display: flex; justify-content: space-between"><span style="color: #616161">At 20 joiners (30%)</span><span>$336 · refund $144 each</span></div>
+          <div style="display: flex; justify-content: space-between; border-top: 1px solid #EBEBEB; padding-top: 10px"><span style="color: #616161">Revenue if it fills at 10</span><span style="font-weight: 600">$3,600</span></div>
+        </section>
+        <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 650">Terms shoppers agree to</h2>
+          <p style="margin: 0; color: #616161">Shown on the product page before joining, and in the confirmation email. Written for you from the settings.</p>
+          <div style="background: #F7F7F7; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5">
+            <span><strong style="font-weight: 600">Today:</strong> You pay $480, like any order.</span>
+            <span><strong style="font-weight: 600">If it fills:</strong> 10 joiners by 17 December, we refund the difference, so you pay $360. At 20 joiners, everyone pays $336.</span>
+            <span><strong style="font-weight: 600">If it doesn’t:</strong> Your order is cancelled and refunded in full.</span>
+            <span><strong style="font-weight: 600">Shipping:</strong> Ships when the pool closes.</span>
+            <span><strong style="font-weight: 600">Returns:</strong> Final sale.</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

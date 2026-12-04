@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product page with Private Pool</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1B19}a:hover{color:#5F5B54}
+</style>
+</helmet>
+<div style="width: 1280px; height: 900px; box-sizing: border-box; background: #FFFFFF; color: #1C1B19; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; display: flex; flex-direction: column">
+  <header style="height: 72px; box-sizing: border-box; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ECE9E3">
+    <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Shop · Archive · About</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.32em">[STORE LOGO]</span>
+    <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Search · Account · Bag (0)</span>
+  </header>
+  <div style="flex: 1; display: flex; gap: 72px; padding: 48px 56px 0 56px; box-sizing: border-box; min-height: 0">
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start">
+      <div style="height: 560px; background: #ECE9E3; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F5B54">Product image</div>
+      <div style="height: 560px; background: #F3F1EC; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F5B54">Product image</div>
+    </div>
+    <div style="width: 420px; flex-shrink: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 32px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">The Archive</span>
+        <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 34px; line-height: 1.15">[Product name]</h1>
+        <span style="font-size: 16px">$480</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Size</span>
+        <div style="display: flex; gap: 8px">
+          <button style="width: 52px; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">XS</button>
+          <button style="width: 52px; height: 44px; border: 1px solid #1C1B19; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">S</button>
+          <button style="width: 52px; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">M</button>
+          <button style="width: 52px; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">L</button>
+        </div>
+      </div>
+      <button style="height: 52px; border: none; background: #1C1B19; color: #FFFFFF; font-family: inherit; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Buy now — $480</button>
+
+      <section aria-label="Private Pool" style="border-top: 1px solid #DCD8D1; padding-top: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">Or join the Private Pool</span>
+          <span style="font-size: 12px; font-weight: 400; color: {{accent}}">{{countLabel}}</span>
+        </div>
+        <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.25">{{headline}}</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div role="progressbar" aria-label="Pool progress" aria-valuemin="0" aria-valuemax="{{target}}" aria-valuenow="{{joined}}" style="position: relative; height: 14px; margin: 0 6px">
+            <div style="position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 1px; background: #E4E0D9"></div>
+            <div style="position: absolute; right: -4px; top: 3px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #CFCAC1; background: #FFFFFF"></div>
+            <div style="position: absolute; left: 0; top: 6px; height: 2px; border-radius: 1px; width: {{pct}}; background: {{accent}}"></div>
+            <div style="position: absolute; top: 1px; left: {{pct}}; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 0 3px #FFFFFF"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5B54">
+            <span>{{subline}}</span>
+            <span>Closes in 8 days · 17 December</span>
+          </div>
+        </div>
+
+        <button onClick="{{toggleTerms}}" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: none; border: none; padding: 0; min-height: 44px; font-family: inherit; font-size: 13px; color: #1C1B19; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">
+          How the pool works
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="#1C1B19" stroke-width="1"></path></svg>
+        </button>
+
+        <sc-if value="{{termsOpen}}" hint-placeholder-val="{{ true }}">
+          <dl style="margin: 0; display: grid; grid-template-columns: 112px 1fr; row-gap: 10px; column-gap: 16px; font-size: 13px; line-height: 1.5; border-top: 1px solid #ECE9E3; border-bottom: 1px solid #ECE9E3; padding: 16px 0">
+            <dt style="color: #5F5B54">Today</dt>
+            <dd style="margin: 0">You pay $480, like any order.</dd>
+            <dt style="color: #5F5B54">If it fills</dt>
+            <dd style="margin: 0">10 joiners by 17 December: we refund the difference, so you pay $360 (25% off). At 20 joiners, everyone gets 30% off and pays $336.</dd>
+            <dt style="color: #5F5B54">If it doesn’t</dt>
+            <dd style="margin: 0">{{failText}}</dd>
+            <dt style="color: #5F5B54">Shipping</dt>
+            <dd style="margin: 0">Your piece is reserved now and ships when the pool closes.</dd>
+            <dt style="color: #5F5B54">Returns</dt>
+            <dd style="margin: 0">{{returnsText}}</dd>
+          </dl>
+        </sc-if>
+
+        <label for="pool-agree" style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; cursor: pointer">
+          <input id="pool-agree" type="checkbox" checked="{{agreed}}" onChange="{{toggleAgree}}" style="width: 16px; height: 16px; margin: 2px 0 0 0; accent-color: {{accent}}">
+          <span>I understand what I pay today and what happens when the pool closes.</span>
+        </label>
+        <sc-if value="{{agreed}}" hint-placeholder-val="{{ false }}">
+          <button style="height: 52px; border: 1px solid {{accent}}; background: {{accent}}; color: #FFFFFF; font-family: inherit; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">Join the pool — pay $480 today</button>
+        </sc-if>
+        <sc-if value="{{notAgreed}}" hint-placeholder-val="{{ true }}">
+          <button disabled="" style="height: 52px; border: 1px solid #DCD8D1; background: #FFFFFF; color: #6E6A63; font-family: inherit; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Join the pool — pay $480 today</button>
+        </sc-if>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8A5A3C","options":["#8A5A3C","#56653F","#2E3A55","#1C1B19"],"section":"Brand"},"joined":{"editor":"int","default":6,"min":0,"max":20,"section":"Pool"},"failure":{"editor":"enum","options":["cancel","full"],"default":"cancel","section":"Pool"},"returns":{"editor":"enum","options":["final","exchange"],"default":"final","section":"Pool"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { termsOpen: true, agreed: false };
+  }
+  renderVals() {
+    const joined = this.props.joined ?? 6;
+    const failure = this.props.failure ?? 'cancel';
+    const returns = this.props.returns ?? 'final';
+    const min = 10, top = 20;
+    const unlocked = joined >= min;
+    const filled = unlocked ? Math.min(10, Math.round(((joined - min) / (top - min)) * 10)) : joined;
+    const ratio = unlocked ? Math.min(1, (joined - min) / (top - min)) : joined / min;
+    const pct = Math.round(ratio * 100) + '%';
+    const target = unlocked ? top : min;
+    const accent = this.props.accent ?? '#8A5A3C';
+    const headline = joined >= top
+      ? 'Top tier reached — everyone pays $336, 30% off'
+      : unlocked
+        ? 'Unlocked — everyone pays $360, 25% off'
+        : '$360 if 10 join by 17 December';
+    const showCount = joined >= min / 2;
+    const countLabel = unlocked ? joined + ' joined' : showCount ? joined + ' of 10 joined' : '';
+    const subline = joined >= top
+      ? 'Highest tier reached'
+      : unlocked
+        ? (top - joined) + ' more for 30% off'
+        : showCount
+          ? (min - joined) + ' more to unlock 25% off'
+          : 'Unlocks 25% off for everyone at 10';
+    const failText = failure === 'cancel'
+      ? 'Your order is cancelled and refunded in full. Nothing more to do.'
+      : 'Your order goes ahead at $480. You’ve already paid, so nothing more is charged.';
+    const returnsText = returns === 'final'
+      ? 'Final sale. Pool pieces can’t be returned.'
+      : 'Exchange only. Pool pieces can be exchanged for another size, but not refunded.';
+    return {
+      pct, target, joined, accent, headline, countLabel, subline, failText, returnsText,
+      termsOpen: this.state.termsOpen,
+      agreed: this.state.agreed,
+      notAgreed: !this.state.agreed,
+      toggleTerms: () => this.setState({ termsOpen: !this.state.termsOpen }),
+      toggleAgree: () => this.setState({ agreed: !this.state.agreed })
+    };
+  }
+}
+</script>
+</body>
+</html>

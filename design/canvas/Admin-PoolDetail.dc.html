@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool admin — pool detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BD3}a:hover{color:#004299}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1300px; box-sizing: border-box; background: #F1F1F1; color: #303030; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; padding: 24px 64px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Admin-PoolList.dc.html" aria-label="Back to pools" style="display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="#303030" stroke-width="1.6"></path></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 650">Pool #4</h1>
+    <span style="padding: 2px 8px; border-radius: 8px; background: #E0F0FF; color: #00527C; font-weight: 500">Live</span>
+    <span style="color: #616161">[Archive style A] · closes 17 Dec, 11:59pm</span>
+    <div style="flex: 1"></div>
+    <button style="height: 32px; padding: 0 14px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Extend</button>
+    <button style="height: 32px; padding: 0 14px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Close early</button>
+  </div>
+
+  <div style="display: flex; gap: 16px; align-items: stretch">
+    <section style="flex: 1; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Progress</h2>
+      <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 32px; font-weight: 650">6</span><span style="color: #616161">of 10 joined · 8 days left</span></div>
+      <div style="position: relative; height: 34px">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px; background: #E3E3E3"></div>
+        <div style="position: absolute; left: 0; width: 30%; top: 0; height: 8px; border-radius: 4px; background: #303030"></div>
+        <div style="position: absolute; left: 50%; top: -3px; width: 2px; height: 14px; background: #303030"></div>
+        <div style="position: absolute; right: 0; top: -3px; width: 2px; height: 14px; background: #303030"></div>
+        <span style="position: absolute; left: 50%; top: 16px; transform: translateX(-50%); color: #616161">10 · 25% off</span>
+        <span style="position: absolute; right: 0; top: 16px; color: #616161">20 · 30% off</span>
+      </div>
+    </section>
+    <section style="width: 420px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Money</h2>
+      <div style="display: flex; justify-content: space-between"><span style="color: #616161">Paid so far (6 × $480)</span><span>$2,880</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #616161">If it closed now</span><span>Didn’t fill → refund $2,880</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #616161">If it reaches 10</span><span>Refund $120 each</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #616161">If it reaches 20</span><span>Refund $144 each</span></div>
+    </section>
+  </div>
+
+  <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); overflow: hidden">
+    <div style="padding: 16px 16px 8px 16px; display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Orders in this pool</h2>
+      <span style="color: #616161">Tagged <code style="background: #F1F1F1; padding: 1px 6px; border-radius: 4px">private-pool</code> <code style="background: #F1F1F1; padding: 1px 6px; border-radius: 4px">pool-4</code> in Shopify Orders</span>
+    </div>
+    <table style="width: 100%; border-collapse: collapse">
+      <thead>
+        <tr style="background: #F7F7F7; color: #616161; text-align: left">
+          <th style="padding: 10px 16px; font-weight: 500">Order</th>
+          <th style="padding: 10px 16px; font-weight: 500">Customer</th>
+          <th style="padding: 10px 16px; font-weight: 500">Size</th>
+          <th style="padding: 10px 16px; font-weight: 500">Joined</th>
+          <th style="padding: 10px 16px; font-weight: 500">Payment</th>
+          <th style="padding: 10px 16px; font-weight: 500">At close</th>
+        </tr>
+      </thead>
+      <tbody>
+        <sc-for list="{{orders}}" as="o" hint-placeholder-count="7">
+          <tr style="border-top: 1px solid #EBEBEB">
+            <td style="padding: 12px 16px"><a href="#">{{o.id}}</a></td>
+            <td style="padding: 12px 16px">{{o.customer}}</td>
+            <td style="padding: 12px 16px">{{o.size}}</td>
+            <td style="padding: 12px 16px; color: #616161">{{o.joined}}</td>
+            <td style="padding: 12px 16px">{{o.payment}}</td>
+            <td style="padding: 12px 16px; color: #616161">{{o.close}}</td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 650">Payment log</h2>
+    <p style="margin: 0; color: #616161">Every refund and cancellation the app makes is recorded here and as a note on the order. Each action has a unique key, so it can never happen twice.</p>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+      <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+        <li style="display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid #EBEBEB">
+          <span style="width: 130px; flex-shrink: 0; color: #616161">{{l.when}}</span>
+          <span style="flex: 1">{{l.what}}</span>
+          <span style="color: #616161">{{l.status}}</span>
+        </li>
+      </sc-for>
+    </ol>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const paid = 'Paid $480';
+    const wait = 'Waiting for close';
+    const orders = [
+      { id: '#1048', customer: 'Customer F', size: 'M', joined: '8 Dec', payment: paid, close: wait },
+      { id: '#1047', customer: 'Customer E', size: 'S', joined: '7 Dec', payment: paid, close: wait },
+      { id: '#1045', customer: 'Customer D', size: 'S', joined: '6 Dec', payment: paid, close: wait },
+      { id: '#1044', customer: 'Customer C', size: 'L', joined: '5 Dec', payment: paid, close: wait },
+      { id: '#1043', customer: 'Customer B', size: 'M', joined: '4 Dec', payment: 'Refunded $480', close: 'Cancelled by shopper — left the pool' },
+      { id: '#1042', customer: 'Customer A', size: 'XS', joined: '3 Dec', payment: paid, close: wait },
+      { id: '#1041', customer: 'Customer G', size: 'M', joined: '3 Dec', payment: paid, close: wait }
+    ];
+    const log = [
+      { when: '6 Dec, 2:14pm', what: 'Order #1043 cancelled at shopper’s request. Refunded $480 in full, stock released. Pool count 7 → 6.', status: 'Done' },
+      { when: '3 Dec, 9:00am', what: 'Pool opened. Closing refunds will run automatically on 17 Dec at 11:59pm.', status: 'Scheduled' }
+    ];
+    return { orders, log };
+  }
+}
+</script>
+</body>
+</html>

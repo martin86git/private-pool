@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product page on mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1B19}a:hover{color:#5F5B54}
+</style>
+</helmet>
+<div style="width: 390px; height: 1180px; box-sizing: border-box; background: #FFFFFF; color: #1C1B19; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ECE9E3">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="#1C1B19" stroke-width="1"></path></svg>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: 0.3em">[STORE LOGO]</span>
+    <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Bag (0)</span>
+  </header>
+  <div style="height: 440px; background: #ECE9E3; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F5B54">Product image</div>
+  <div style="padding: 24px 20px 32px 20px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5F5B54">The Archive</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 28px; line-height: 1.15">[Product name]</h1>
+      <span style="font-size: 15px">$480</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">XS</button>
+      <button style="flex: 1; height: 44px; border: 1px solid #1C1B19; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">S</button>
+      <button style="flex: 1; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">M</button>
+      <button style="flex: 1; height: 44px; border: 1px solid #DCD8D1; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #1C1B19">L</button>
+    </div>
+    <button style="height: 52px; border: none; background: #1C1B19; color: #FFFFFF; font-family: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">Buy now — $480</button>
+
+    <section aria-label="Private Pool" style="border-top: 1px solid #DCD8D1; padding-top: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5F5B54">Or join the Private Pool</span>
+        <span style="font-size: 12px; font-weight: 400; color: {{accent}}">6 of 10 joined</span>
+      </div>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.25">$360 if 10 join by 17 December</p>
+      <div role="progressbar" aria-label="Pool progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6" style="position: relative; height: 14px; margin: 0 6px">
+        <div style="position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 1px; background: #E4E0D9"></div>
+        <div style="position: absolute; right: -4px; top: 3px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #CFCAC1; background: #FFFFFF"></div>
+        <div style="position: absolute; left: 0; top: 6px; height: 2px; border-radius: 1px; width: 60%; background: {{accent}}"></div>
+        <div style="position: absolute; top: 1px; left: 60%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 0 3px #FFFFFF"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5B54">
+        <span>4 more to unlock 25% off</span>
+        <span>Closes in 8 days</span>
+      </div>
+      <dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5; border-top: 1px solid #ECE9E3; border-bottom: 1px solid #ECE9E3; padding: 16px 0">
+        <div><dt style="color: #5F5B54; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Today</dt><dd style="margin: 4px 0 0 0">You pay $480, like any order.</dd></div>
+        <div><dt style="color: #5F5B54; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">If it fills</dt><dd style="margin: 4px 0 0 0">We refund the difference, so you pay $360. At 20 joiners, everyone gets 30% off and pays $336.</dd></div>
+        <div><dt style="color: #5F5B54; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">If it doesn’t</dt><dd style="margin: 4px 0 0 0">Your order is cancelled and refunded in full.</dd></div>
+        <div><dt style="color: #5F5B54; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Shipping · Returns</dt><dd style="margin: 4px 0 0 0">Ships when the pool closes. Final sale.</dd></div>
+      </dl>
+      <label for="m-agree" style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5">
+        <input id="m-agree" type="checkbox" style="width: 16px; height: 16px; margin: 2px 0 0 0; accent-color: {{accent}}">
+        <span>I understand what I pay today and what happens when the pool closes.</span>
+      </label>
+      <button style="height: 52px; border: 1px solid {{accent}}; background: {{accent}}; color: #FFFFFF; font-family: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">Join the pool</button>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8A5A3C","options":["#8A5A3C","#56653F","#2E3A55","#1C1B19"],"section":"Brand"},"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#8A5A3C' };
+  }
+}
+</script>
+</body>
+</html>
