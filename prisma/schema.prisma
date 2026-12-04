@@ -1,0 +1,187 @@
+// Private Pool data model.
+// Money is stored in minor units (cents) and discounts in basis points (2500 = 25%)
+// so no floating-point rounding ever touches a refund amount.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Shopify sessions (from the app template).
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+enum PoolStatus {
+  SCHEDULED // created, not open yet
+  LIVE // open for joiners
+  CLOSING // window ended; settling payments (also the retry state)
+  CLOSED // every order settled (check needsAttention)
+}
+
+enum PoolOutcome {
+  UNLOCKED
+  FAILED
+}
+
+enum FailureMode {
+  CANCEL_AND_REFUND // cancel orders, refund in full, release stock
+  KEEP_FULL_PRICE // orders go ahead at full price; no money moves
+}
+
+enum ReturnsPolicy {
+  FINAL_SALE
+  EXCHANGE_ONLY
+}
+
+enum CountVisibility {
+  FROM_HALFWAY
+  ALWAYS
+  NEVER
+}
+
+model Pool {
+  id               Int             @id @default(autoincrement())
+  shop             String
+  title            String
+  status           PoolStatus      @default(SCHEDULED)
+  startsAt         DateTime
+  endsAt           DateTime
+  failureMode      FailureMode
+  returnsPolicy    ReturnsPolicy
+  countVisibility  CountVisibility @default(FROM_HALFWAY)
+  reminderEnabled  Boolean         @default(true)
+  reminderSentAt   DateTime?
+  // Set once, when the pool moves to CLOSING. Re-runs reuse these and never recompute.
+  outcome          PoolOutcome?
+  finalJoinedCount Int?
+  finalDiscountBps Int?
+  closedAt         DateTime?
+  needsAttention   Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  tiers    PoolTier[]
+  variants PoolVariant[]
+  entries  PoolEntry[]
+  actions  PoolAction[]
+
+  @@index([shop, status])
+  @@index([status, endsAt])
+}
+
+// The first tier is the unlock threshold (e.g. 10 joiners -> 25%); later tiers are oversubscription.
+model PoolTier {
+  id          Int  @id @default(autoincrement())
+  poolId      Int
+  minJoiners  Int
+  discountBps Int
+  pool        Pool @relation(fields: [poolId], references: [id], onDelete: Cascade)
+
+  @@unique([poolId, minJoiners])
+}
+
+model PoolVariant {
+  id        Int    @id @default(autoincrement())
+  poolId    Int
+  productId String // gid://shopify/Product/...
+  variantId String // gid://shopify/ProductVariant/...
+  pool      Pool   @relation(fields: [poolId], references: [id], onDelete: Cascade)
+
+  @@unique([poolId, variantId])
+  @@index([variantId])
+}
+
+enum EntryStatus {
+  JOINED // paid, counts towards the pool
+  LEFT // shopper left before close; refunded in full
+  SETTLED // pool closed and this order's outcome is complete
+  CANCELLED // pool failed (cancel mode); refunded in full
+  REJECTED // order carried a pool ID but wasn't valid (see rejectReason)
+}
+
+// One row per pool line item on a paid order.
+model PoolEntry {
+  id                 Int         @id @default(autoincrement())
+  poolId             Int
+  shop               String
+  orderId            String // gid://shopify/Order/...
+  orderName          String
+  lineItemId         String // gid://shopify/LineItem/...
+  variantId          String
+  quantity           Int
+  fullUnitPriceCents Int // list price per unit before any discount
+  paidCents          Int // what the shopper actually paid for this line (after any discounts)
+  currency           String
+  customerEmail      String?
+  orderCreatedAt     DateTime
+  status             EntryStatus @default(JOINED)
+  rejectReason       String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  pool    Pool         @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  actions PoolAction[]
+
+  @@unique([orderId, lineItemId])
+  @@index([poolId, status])
+}
+
+enum ActionKind {
+  REFUND_DIFFERENCE // pool unlocked: refund down to the tier price
+  CANCEL_AND_REFUND // pool failed in cancel mode
+  LEAVE_REFUND // shopper left before close
+}
+
+enum ActionStatus {
+  PENDING
+  IN_FLIGHT // claimed by one worker; others must not touch it
+  SUCCEEDED
+  FAILED // will be retried on the next run
+  NEEDS_ATTENTION // gave up retrying; a person must look
+}
+
+// The payment log. One row per money movement, never more: unique per entry and kind,
+// and the idempotency key is sent to Shopify so a repeated call can't move money twice.
+model PoolAction {
+  id             Int          @id @default(autoincrement())
+  poolId         Int
+  entryId        Int
+  kind           ActionKind
+  amountCents    Int
+  currency       String
+  idempotencyKey String       @unique
+  status         ActionStatus @default(PENDING)
+  attempts       Int          @default(0)
+  lockedUntil    DateTime?
+  lastError      String?
+  reference      String? // Shopify refund / cancellation reference
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  pool  Pool      @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  entry PoolEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([entryId, kind])
+  @@index([poolId, status])
+}
