@@ -26,6 +26,7 @@ a{color:#23415A}a:hover{color:#1A3045}
       <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 14px">
         <a href="#how" style="color: #1C1B19; text-decoration: none">How it works</a>
         <a href="#brands" style="color: #1C1B19; text-decoration: none">For brands</a>
+        <a href="#pricing" style="color: #1C1B19; text-decoration: none">Pricing</a>
         <a href="#faq" style="color: #1C1B19; text-decoration: none">FAQ</a>
         <a href="#access" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #23415A; color: #FFFFFF; text-decoration: none; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Request access</a>
       </div>
@@ -112,7 +113,34 @@ a{color:#23415A}a:hover{color:#1A3045}
     </ul>
   </section>
 
-  <section id="faq" style="background: #F6F4F0">
+  <section aria-label="What brands say" style="max-width: 1000px; margin: 0 auto; padding: 0 24px 112px 24px; box-sizing: border-box">
+    <figure style="margin: 0; border-top: 1px solid #DCD8D1; padding-top: 64px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#23415A" stroke-width="2.5"></circle><path d="M4.92 30 A20 20 0 0 0 43.08 30 Z" fill="#23415A"></path></svg>
+      <blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; max-width: 44rem">“[Quote from MISHA — wording to be written and approved by MISHA after the first pool.]”</blockquote>
+      <figcaption style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5F5B54">[Name], [Title] · MISHA</figcaption>
+    </figure>
+  </section>
+
+  <section id="pricing" style="background: #F6F4F0">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #23415A">Pricing</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.1">Free to join. We only earn when a pool sells.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4741">No monthly fee, no setup cost, no contract. A small fee on each pool sale, at the final price the shopper pays.</p>
+      </div>
+      <div style="flex: 1 1 380px; background: #FFFFFF; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 1; color: #23415A">3%</span><span style="font-size: 16px; color: #4A4741">of each pool sale</span></div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
+          <li style="border-top: 1px solid #ECE9E3; padding-top: 12px">$0 to install, $0 a month</li>
+          <li style="border-top: 1px solid #ECE9E3; padding-top: 12px">Charged on the final pool price — a $480 piece sold at $360 costs $10.80</li>
+          <li style="border-top: 1px solid #ECE9E3; padding-top: 12px">Nothing on orders that are cancelled or refunded</li>
+          <li style="border-top: 1px solid #ECE9E3; padding-top: 12px">Billed through your Shopify invoice</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background: #FFFFFF">
     <div style="max-width: 880px; margin: 0 auto; padding: 112px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
       <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 48px)">Questions</h2>
       <dl style="margin: 0; display: flex; flex-direction: column">
@@ -130,7 +158,7 @@ a{color:#23415A}a:hover{color:#1A3045}
     <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #23415A">Early access</span>
       <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.1">We’re inviting a small number of brands.</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4741">Tell us about your brand and we’ll be in touch about running your first pool.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4741">Tell us about your brand and we’ll be in touch about running your first pool. Or write to us at <a href="mailto:join@joinprivatepool.com">join@joinprivatepool.com</a>.</p>
     </div>
     <form style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
       <label for="f-name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">Your name<input id="f-name" style="min-height: 48px; border: 1px solid #A8A29A; padding: 0 14px; font-family: inherit; font-size: 16px"></label>
@@ -146,12 +174,12 @@ a{color:#23415A}a:hover{color:#1A3045}
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#23415A" stroke-width="3"></circle><path d="M4.92 30 A20 20 0 0 0 43.08 30 Z" fill="#23415A"></path></svg>
         private pool
       </span>
-      <span>© 2026 Private Pool · Privacy · Terms</span>
+      <span>joinprivatepool.com · © 2026 Private Pool · Privacy · Terms</span>
     </div>
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -176,6 +204,7 @@ class Component extends DCLogic {
         { q: 'Do shoppers pay upfront?', a: 'Yes, full price at checkout, like any order. If the pool fills, the difference is refunded to their card automatically.' },
         { q: 'What if the pool doesn’t fill?', a: 'You choose per pool, and shoppers agree before joining: either orders are cancelled and refunded in full, or they go ahead at full price.' },
         { q: 'Does it need changes to my theme?', a: 'No. Private Pool adds a block you place on your product page in Shopify’s theme editor. No code.' },
+        { q: 'What does it cost?', a: 'Nothing to install and no monthly fee. Private Pool takes 3% of each pool sale, at the final price. Cancelled or refunded orders cost nothing.' },
         { q: 'When do pool orders ship?', a: 'When the pool closes, so the final price is settled first.' },
         { q: 'Which payment providers does it work with?', a: 'Shopify Payments. Support for other providers is planned.' }
       ]

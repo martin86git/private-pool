@@ -71,7 +71,7 @@
       "x": 0,
       "y": 6800,
       "w": 1440,
-      "h": 3900,
+      "h": 4700,
       "title": "Website — home",
       "expand": "fill"
     }
@@ -119,7 +119,7 @@
     "t-web": {
       "x": 0,
       "y": 6540,
-      "text": "Website — privatepool (for brands)",
+      "text": "Website — joinprivatepool.com",
       "kind": "title1",
       "maxW": 1440
     }
