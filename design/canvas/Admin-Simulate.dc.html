@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool admin — simulate a pool</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BD3}a:hover{color:#004299}
+input[type=range]{accent-color:#23415A}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1180px; box-sizing: border-box; background: #F1F1F1; color: #303030; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; padding: 24px 64px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Admin-CreatePool.dc.html" aria-label="Back to create pool" style="display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="#303030" stroke-width="1.6"></path></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 650">Simulate this pool</h1>
+    <span style="padding: 2px 8px; border-radius: 8px; background: #EAF0F5; color: #23415A; font-weight: 500">Before it opens</span>
+    <div style="flex: 1"></div>
+    <span style="color: #616161">[Archive style A] · $480 · 25 in stock</span>
+  </div>
+
+  <div role="note" style="background: #FFF8DB; border-radius: 12px; padding: 12px 16px; display: flex; gap: 10px; align-items: flex-start; box-shadow: inset 0 0 0 1px #F0D98A">
+    <span aria-hidden="true" style="font-weight: 650">!</span>
+    <span><strong style="font-weight: 600">Low confidence — no past pools yet.</strong> This forecast uses the last 30 days of this piece: 1,240 product views, 4.1% add-to-cart, and similar pieces’ sales. It gets sharper after every pool you run. All numbers on this board are pretend.</span>
+  </div>
+
+  <div style="display: flex; gap: 16px; align-items: stretch">
+    <section style="flex: 1; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 22px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Try a setup</h2>
+      <label for="sim-min" style="display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; justify-content: space-between"><span>Joiners needed to unlock</span><strong style="font-weight: 600">{{min}}</strong></span>
+        <input id="sim-min" type="range" min="4" max="20" step="1" value="{{min}}" onChange="{{setMin}}" style="width: 100%; height: 28px">
+      </label>
+      <label for="sim-disc" style="display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; justify-content: space-between"><span>Discount when unlocked</span><strong style="font-weight: 600">{{disc}}% off · {{poolPrice}}</strong></span>
+        <input id="sim-disc" type="range" min="10" max="40" step="5" value="{{disc}}" onChange="{{setDisc}}" style="width: 100%; height: 28px">
+      </label>
+      <label for="sim-days" style="display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; justify-content: space-between"><span>Pool open for</span><strong style="font-weight: 600">{{days}} days</strong></span>
+        <input id="sim-days" type="range" min="5" max="21" step="1" value="{{days}}" onChange="{{setDays}}" style="width: 100%; height: 28px">
+      </label>
+      <span style="color: #616161">If it doesn’t fill: orders are cancelled and refunded (this pool’s setting).</span>
+    </section>
+
+    <section aria-live="polite" style="width: 460px; background: #23415A; color: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650; color: #C8D8E4">Forecast</h2>
+      <div style="display: flex; align-items: center; gap: 20px">
+        <svg width="120" height="120" viewBox="0 0 48 48" role="img" aria-label="{{chance}} chance this fills">
+          <defs><clipPath id="sim-clip"><circle cx="24" cy="24" r="19"></circle></clipPath></defs>
+          <rect x="0" y="{{waterY}}" width="48" height="48" fill="#8FB4CC" clip-path="url(#sim-clip)"></rect>
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#FFFFFF" stroke-width="1.2"></circle>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 44px; font-weight: 650; letter-spacing: -0.02em; line-height: 1">{{chance}}</span>
+          <span style="color: #C8D8E4">chance it fills in {{days}} days</span>
+          <span style="color: #C8D8E4">Likely joiners: {{likelyRange}}</span>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #C8D8E4">Expected pool revenue</span><span style="font-weight: 600">{{expRevenue}}</span></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #C8D8E4">Chance of cancelling everything</span><span style="font-weight: 600">{{failChance}}</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); overflow: hidden">
+    <div style="padding: 16px 16px 8px 16px; display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Other setups worth considering</h2>
+      <span style="color: #616161">Compared with yours, same {{days}}-day window</span>
+    </div>
+    <table style="width: 100%; border-collapse: collapse">
+      <thead>
+        <tr style="background: #F7F7F7; color: #616161; text-align: left">
+          <th style="padding: 10px 16px; font-weight: 500">Setup</th>
+          <th style="padding: 10px 16px; font-weight: 500">Chance it fills</th>
+          <th style="padding: 10px 16px; font-weight: 500">Expected revenue</th>
+          <th style="padding: 10px 16px; font-weight: 500">Versus yours</th>
+          <th style="padding: 10px 16px; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <sc-for list="{{alts}}" as="a" hint-placeholder-count="3">
+          <tr style="border-top: 1px solid #EBEBEB">
+            <td style="padding: 12px 16px; font-weight: 500">{{a.label}}</td>
+            <td style="padding: 12px 16px">{{a.chance}}</td>
+            <td style="padding: 12px 16px">{{a.revenue}}</td>
+            <td style="padding: 12px 16px; color: {{a.deltaColor}}">{{a.delta}}</td>
+            <td style="padding: 12px 16px; text-align: right"><button onClick="{{a.use}}" style="height: 32px; padding: 0 14px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px; cursor: pointer">Use this</button></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; gap: 16px; align-items: flex-start">
+    <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0"><circle cx="24" cy="24" r="20" fill="none" stroke="#23415A" stroke-width="3"></circle><path d="M4.92 30 A20 20 0 0 0 43.08 30 Z" fill="#23415A"></path></svg>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Why</h2>
+      <p style="margin: 0; line-height: 1.6; color: #303030">{{why}}</p>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="height: 36px; padding: 0 16px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Back to editing</button>
+      <button style="height: 36px; padding: 0 16px; border-radius: 8px; border: none; background: #303030; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500">Open pool with this setup</button>
+    </div>
+  </section>
+  <span style="color: #616161">The forecast only advises. You choose the setup, and nothing opens until you press the button.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { min: 10, disc: 25, days: 10 };
+  }
+  model(min, disc, days) {
+    // Pretend model: daily join rate rises with the discount. Poisson outcome, capped by stock.
+    const stock = 25, full = 480;
+    const lambda = days * 1.15 * Math.pow(disc / 25, 1.4);
+    const pmf = [];
+    let p = Math.exp(-lambda);
+    for (let n = 0; n <= 60; n++) { pmf.push(p); p = p * lambda / (n + 1); }
+    let fill = 0, rev = 0;
+    for (let n = 0; n <= 60; n++) {
+      const sold = Math.min(n, stock);
+      if (sold >= min) { fill += pmf[n]; rev += pmf[n] * sold * full * (1 - disc / 100); }
+    }
+    let cum = 0, lo = 0, hi = 0;
+    for (let n = 0; n <= 60; n++) { cum += pmf[n]; if (cum < 0.2) lo = n + 1; if (cum < 0.8) hi = n + 1; }
+    return { fill, rev, lo: Math.min(lo, stock), hi: Math.min(hi, stock) };
+  }
+  renderVals() {
+    const { min, disc, days } = this.state;
+    const m = this.model(min, disc, days);
+    const pct = (x) => Math.round(x * 100) + '%';
+    const money = (x) => '$' + (Math.round(x / 10) * 10).toLocaleString('en-US');
+    const candidates = [
+      { min: Math.max(4, min - 2), disc: Math.max(10, disc - 5) },
+      { min: min, disc: Math.min(40, disc + 5) },
+      { min: Math.min(20, min + 5), disc: Math.min(40, disc + 5) }
+    ];
+    const alts = candidates.map((c) => {
+      const r = this.model(c.min, c.disc, days);
+      const d = r.rev - m.rev;
+      return {
+        d,
+        label: c.min + ' joiners · ' + c.disc + '% off',
+        chance: pct(r.fill),
+        revenue: money(r.rev),
+        delta: (d >= 0 ? '+' : '−') + money(Math.abs(d)),
+        deltaColor: d >= 0 ? '#0C5132' : '#8E1F0B',
+        use: () => this.setState({ min: c.min, disc: c.disc })
+      };
+    });
+    const best = alts.reduce((a, b) => (b.d > a.d ? b : a));
+    const why = m.fill < 0.5
+      ? 'At ' + min + ' joiners and ' + disc + '% off, this piece is more likely to miss than fill — at its current traffic it usually gets ' + m.lo + '–' + m.hi + ' joiners in ' + days + ' days. Lowering the target or opening for longer makes a fill more likely.'
+      : 'This piece typically gets ' + m.lo + '–' + m.hi + ' joiners in ' + days + ' days at ' + disc + '% off, so ' + min + ' is a realistic target. Best alternative here: ' + best.label + ' (' + best.delta + ' expected revenue).';
+    return {
+      min, disc, days,
+      poolPrice: '$' + Math.round(480 * (1 - disc / 100)),
+      setMin: (e) => this.setState({ min: Number(e.target.value) }),
+      setDisc: (e) => this.setState({ disc: Number(e.target.value) }),
+      setDays: (e) => this.setState({ days: Number(e.target.value) }),
+      chance: pct(m.fill),
+      failChance: pct(1 - m.fill),
+      waterY: (43 - m.fill * 38).toFixed(2),
+      likelyRange: m.lo + '–' + m.hi,
+      expRevenue: money(m.rev),
+      alts, why
+    };
+  }
+}
+</script>
+</body>
+</html>

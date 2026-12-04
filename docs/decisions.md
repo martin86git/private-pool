@@ -40,3 +40,13 @@ The approved screens are in `design/canvas/` (exported from the design canvas).
 - Website colours: muted palettes (default "Bone & Ink"; also "Dusk Pool" and "Clay"), switchable in the design canvas.
 - Pricing: free to install, no monthly fee; a per-transaction fee on pool sales. Proposed: 3% of the final pool price, nothing on cancelled/refunded orders. Not final.
 - Sign-ups and contact: join@ address (domain to confirm).
+
+## AI roadmap (approved in principle, built after the basic app works)
+Ground rule: the AI suggests, drafts and forecasts. Money only ever moves through the tested pool engine. Every AI action is logged and can be undone; anything outside the brand's limits waits in an approval queue.
+
+1. **Simulate a pool before it opens** (first). Chance of filling, likely joiners, expected revenue and better alternatives, from product views, add-to-cart, similar pieces' sales, season and past pools. Shows its confidence (low until there are past pools). Design: `Admin-Simulate`.
+2. **Live forecast + autopilot.** Re-forecast hourly; ranked fixes (invite viewers, extend, add a tier). Autopilot acts only within limits the brand sets (e.g. invites once per pool, extend up to 3 days; discounts never). Design: `Admin-Forecast`.
+3. **Pools that decide what gets made.** Pre-production pools; fill results turn into a production plan by colour and size.
+4. **Smart invites.** Pick likely joiners (wishlisted, viewed twice, bought similar) and draft invites; send via the brand's email tool if connected.
+5. **Run it by asking.** Create and check pools in plain English from Claude or Shopify's assistant, with the same approval step.
+6. **Cross-brand learning.** Anonymised results across brands give new brands good starting settings. Public-app stage.

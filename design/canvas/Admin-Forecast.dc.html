@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Pool admin — live forecast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BD3}a:hover{color:#004299}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1400px; box-sizing: border-box; background: #F1F1F1; color: #303030; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; padding: 24px 64px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Admin-PoolList.dc.html" aria-label="Back to pools" style="display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="#303030" stroke-width="1.6"></path></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 650">Pool #5</h1>
+    <span style="padding: 2px 8px; border-radius: 8px; background: #E0F0FF; color: #00527C; font-weight: 500">Live</span>
+    <span style="color: #616161">[Knit style B] · 4 of 10 joined · day 6 of 10 · pretend numbers</span>
+    <div style="flex: 1"></div>
+    <span style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 8px; background: {{autoBg}}; color: {{autoFg}}; font-weight: 500"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{autoFg}}"></span>{{autoLabel}}</span>
+  </div>
+
+  <div style="display: flex; gap: 16px; align-items: stretch">
+    <section style="width: 300px; background: #23415A; color: #FFFFFF; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650; color: #C8D8E4">Chance it fills</h2>
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-size: 52px; font-weight: 650; letter-spacing: -0.02em; line-height: 1">48%</span>
+        <span style="padding: 2px 8px; border-radius: 8px; background: #FED3D1; color: #8E1F0B; font-weight: 600">↓ 23 pts</span>
+      </div>
+      <span style="color: #C8D8E4; line-height: 1.5">Was 71% yesterday. Joining slowed after day 2 — no new joiners in the last 48 hours.</span>
+      <div style="flex: 1"></div>
+      <span style="color: #C8D8E4; font-size: 12px">Updated 11:00 · re-checked every hour</span>
+    </section>
+
+    <section style="flex: 1; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 650">Joiners so far and forecast</h2>
+        <span style="display: flex; gap: 16px; color: #616161">
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; height: 2px; background: #23415A"></span>Joined</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; height: 8px; background: #DCE7EF"></span>Likely range</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; border-top: 2px dashed #8A8A8A"></span>Pace needed</span>
+        </span>
+      </div>
+      <svg width="100%" height="210" viewBox="0 0 640 210" role="img" aria-label="Four joiners by day 6 of 10. Likely to reach 6 to 9 by day 10; 10 are needed.">
+        <g stroke="#EBEBEB" stroke-width="1">
+          <line x1="40" y1="170" x2="600" y2="170"></line>
+          <line x1="40" y1="100" x2="600" y2="100"></line>
+          <line x1="40" y1="30" x2="600" y2="30"></line>
+        </g>
+        <g fill="#616161" font-size="11" font-family="Inter, sans-serif">
+          <text x="30" y="174" text-anchor="end">0</text>
+          <text x="30" y="104" text-anchor="end">5</text>
+          <text x="30" y="34" text-anchor="end">10</text>
+          <text x="40" y="192" text-anchor="middle">Day 0</text>
+          <text x="376" y="192" text-anchor="middle">Today</text>
+          <text x="600" y="192" text-anchor="middle">Day 10</text>
+        </g>
+        <polygon points="376,114 600,86 600,44 376,114" fill="#DCE7EF"></polygon>
+        <line x1="376" y1="114" x2="600" y2="72" stroke="#8FB4CC" stroke-width="2"></line>
+        <line x1="40" y1="170" x2="600" y2="30" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"></line>
+        <polyline points="40,170 96,142 152,128 208,128 264,114 320,114 376,114" fill="none" stroke="#23415A" stroke-width="2.5"></polyline>
+        <circle cx="376" cy="114" r="4.5" fill="#23415A"></circle>
+        <line x1="376" y1="24" x2="376" y2="176" stroke="#C9C9C9" stroke-width="1"></line>
+        <text x="606" y="34" fill="#303030" font-size="11" font-weight="600" font-family="Inter, sans-serif">Unlock</text>
+      </svg>
+    </section>
+  </div>
+
+  <section style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Suggested fixes</h2>
+      <span style="color: #616161">Ranked by how much each raises the chance of filling</span>
+    </div>
+    <sc-for list="{{fixes}}" as="f" hint-placeholder-count="3">
+      <div style="display: flex; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #F7F7F7">
+        <span style="width: 64px; flex-shrink: 0; font-size: 18px; font-weight: 650; color: #0C5132">{{f.lift}}</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-weight: 600">{{f.title}}</span>
+          <span style="color: #616161">{{f.detail}}</span>
+        </div>
+        <span style="padding: 2px 8px; border-radius: 8px; background: {{f.tagBg}}; color: {{f.tagFg}}; font-weight: 500; white-space: nowrap">{{f.tag}}</span>
+        <sc-if value="{{f.needsYou}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 8px">
+            <button style="height: 32px; padding: 0 12px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Dismiss</button>
+            <button style="height: 32px; padding: 0 12px; border-radius: 8px; border: none; background: #303030; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500">Approve</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{f.done}}" hint-placeholder-val="{{ false }}">
+          <button style="height: 32px; padding: 0 12px; border-radius: 8px; border: none; background: #FFFFFF; box-shadow: inset 0 0 0 1px #D4D4D4; font-family: inherit; font-size: 13px">Undo</button>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="display: flex; gap: 16px; align-items: stretch">
+    <section style="width: 460px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 650">Autopilot limits</h2>
+      <span style="color: #616161">What it may do without asking. Set once in Settings, per store.</span>
+      <sc-for list="{{limits}}" as="l" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #EBEBEB">
+          <span>{{l.what}}</span>
+          <span style="font-weight: 500; color: {{l.color}}; white-space: nowrap">{{l.rule}}</span>
+        </div>
+      </sc-for>
+      <div style="padding: 10px 12px; border-radius: 8px; background: #F1F1F1; line-height: 1.5">Autopilot never charges, refunds or cancels. Money only moves through the pool engine when the pool closes.</div>
+    </section>
+
+    <section style="flex: 1; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.07), inset 0 0 0 1px rgba(0,0,0,0.06); overflow: hidden">
+      <div style="padding: 16px 16px 8px 16px"><h2 style="margin: 0; font-size: 14px; font-weight: 650">Autopilot log</h2></div>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead>
+          <tr style="background: #F7F7F7; color: #616161; text-align: left">
+            <th style="padding: 10px 16px; font-weight: 500">When</th>
+            <th style="padding: 10px 16px; font-weight: 500">What</th>
+            <th style="padding: 10px 16px; font-weight: 500">By</th>
+            <th style="padding: 10px 16px; font-weight: 500">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{log}}" as="r" hint-placeholder-count="4">
+            <tr style="border-top: 1px solid #EBEBEB">
+              <td style="padding: 10px 16px; color: #616161; white-space: nowrap">{{r.when}}</td>
+              <td style="padding: 10px 16px">{{r.what}}</td>
+              <td style="padding: 10px 16px; white-space: nowrap">{{r.by}}</td>
+              <td style="padding: 10px 16px">{{r.result}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"autopilot":{"editor":"enum","options":["on","off"],"default":"on","section":"Autopilot"},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = (this.props.autopilot ?? 'on') === 'on';
+    const needs = { tag: 'Needs your approval', tagBg: '#FFF1E3', tagFg: '#8A4B00', needsYou: true, done: false };
+    const fixes = [
+      { lift: '+18 pts', title: 'Email 38 people who viewed this piece twice', detail: 'A short invite in your brand voice, with the pool price and how many more are needed. Once per pool.',
+        ...(on ? { tag: 'Done by autopilot · 10:02', tagBg: '#CDFEE1', tagFg: '#0C5132', needsYou: false, done: true } : needs) },
+      { lift: '+14 pts', title: 'Extend by 3 days, to 20 December', detail: 'Joining usually picks up again at the weekend. Joiners are told by email.',
+        ...(on ? { tag: 'Within limits · runs at 18:00 unless you stop it', tagBg: '#E0F0FF', tagFg: '#00527C', needsYou: true, done: false } : needs) },
+      { lift: '+21 pts', title: 'Add a first tier: 8 joiners · 20% off', detail: 'Keeps 10 joiners · 25% off as the next tier. Changes the price, so it always needs you.', ...needs }
+    ];
+    return {
+      autoLabel: on ? 'Autopilot on' : 'Autopilot off',
+      autoBg: on ? '#CDFEE1' : '#E3E3E3',
+      autoFg: on ? '#0C5132' : '#616161',
+      fixes,
+      limits: [
+        { what: 'Invite emails to people who viewed', rule: on ? 'Allowed · once per pool' : 'Ask me', color: on ? '#0C5132' : '#616161' },
+        { what: 'Extend the window', rule: on ? 'Allowed · up to 3 days' : 'Ask me', color: on ? '#0C5132' : '#616161' },
+        { what: 'Add or change tiers', rule: 'Ask me', color: '#616161' },
+        { what: 'Change the discount', rule: 'Never', color: '#8E1F0B' },
+        { what: 'Close early', rule: 'Ask me', color: '#616161' }
+      ],
+      log: on ? [
+        { when: 'Today 11:00', what: 'Forecast dropped to 48% (from 71%)', by: 'Forecast', result: '3 fixes suggested' },
+        { when: 'Today 10:02', what: 'Emailed 38 people who viewed twice', by: 'Autopilot', result: 'Sent · 1 joined so far' },
+        { when: 'Today 10:01', what: 'Scheduled 3-day extension for 18:00', by: 'Autopilot', result: 'Waiting · can be stopped' },
+        { when: 'Day 1', what: 'Pool opened with 10 joiners · 25% off', by: 'You', result: 'Forecast was 71%' }
+      ] : [
+        { when: 'Today 11:00', what: 'Forecast dropped to 48% (from 71%)', by: 'Forecast', result: '3 fixes suggested' },
+        { when: 'Day 1', what: 'Pool opened with 10 joiners · 25% off', by: 'You', result: 'Forecast was 71%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

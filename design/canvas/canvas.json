@@ -67,6 +67,21 @@
       "w": 1440,
       "x": 0,
       "y": 6872
+    },
+    "Admin-Simulate.dc.html": {
+      "x": 4080,
+      "y": 1860,
+      "w": 1280,
+      "h": 1180,
+      "title": "AI — simulate a pool before it opens",
+      "is_interactive": true
+    },
+    "Admin-Forecast.dc.html": {
+      "x": 5440,
+      "y": 1860,
+      "w": 1280,
+      "h": 1400,
+      "title": "AI — live forecast and autopilot"
     }
   },
   "createdOnFiles": {
@@ -87,7 +102,7 @@
   "notes": {
     "t-admin": {
       "kind": "title1",
-      "maxW": 4000,
+      "maxW": 6720,
       "text": "Admin — what MISHA's team sees",
       "w": 240,
       "x": 0,
@@ -135,7 +150,9 @@
     "Admin-PoolDetail.dc.html",
     "Emails.dc.html",
     "Logo-Options.dc.html",
-    "Website-Home.dc.html"
+    "Website-Home.dc.html",
+    "Admin-Simulate.dc.html",
+    "Admin-Forecast.dc.html"
   ],
   "pages": [],
   "title": "Private Pool — Design"
